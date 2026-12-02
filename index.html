@@ -3,85 +3,83 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#FCF6EC">
-<title>Coffee &amp; Conversations Sign-In · Nov 24</title>
+<meta name="theme-color" content="#0E1A30">
+<title>Bi-Annual Child &amp; Adolescent Mixer · Sign-In</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --brown:#5B2C1A; --orange:#C8642A; --rust:#B8561F; --sage:#56744F;
-    --tan:#E3C29A; --line:#EBDCCB; --body:#6E5A4E; --cream:#FCF6EC; --peach:#FBEBDD;
+    --navy:#0E1A30; --teal:#35D9B4; --magenta:#E8279A; --yellow:#F5C02E; --purple:#7B3FD6;
+    --paper:#EDEEF0; --line:#DADDE4; --body:#4A5468; --muted:#8A93A6;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-    background:var(--cream);background-image:radial-gradient(circle at 100% 0,#F6E2CB 0,rgba(246,226,203,0) 340px),
-    radial-gradient(circle at 0 100%,#F3E6D6 0,rgba(243,230,214,0) 300px);
-    color:var(--brown);min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:24px 16px 40px}
-  .card{background:#fff;border:1px solid var(--tan);border-radius:22px;padding:26px 22px 24px;max-width:430px;width:100%;
-    box-shadow:0 18px 50px rgba(91,44,26,.10)}
+  html{background:var(--paper)}
+  body{font-family:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--paper);
+    color:var(--navy);min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:28px 16px 40px;
+    position:relative;overflow-x:hidden}
+  /* painted corner patches */
+  .blob{position:fixed;z-index:0;pointer-events:none}
+  .b1{top:-70px;left:-80px;width:200px;height:190px;background:var(--teal);clip-path:polygon(18% 0,100% 8%,88% 62%,55% 100%,0 86%,0 10%)}
+  .b2{top:-60px;right:-70px;width:180px;height:180px;background:var(--magenta);clip-path:polygon(10% 12%,80% 0,100% 40%,92% 100%,30% 92%,0 55%)}
+  .b3{bottom:-50px;left:-50px;width:120px;height:120px;background:var(--yellow);clip-path:polygon(20% 0,100% 18%,86% 88%,30% 100%,0 60%)}
+  .b4{bottom:-40px;right:-50px;width:120px;height:120px;background:var(--purple);clip-path:polygon(30% 0,100% 12%,100% 82%,40% 100%,0 50%)}
+  .card{position:relative;z-index:1;background:#fff;border-radius:22px;padding:26px 22px 24px;max-width:440px;width:100%;
+    box-shadow:0 18px 50px rgba(14,26,48,.12)}
   .header{text-align:center}
-  .pie{display:block;margin:0 auto 6px}
-  .eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.16em;line-height:1.6;color:var(--rust);text-transform:uppercase}
-  h1{font-size:27px;line-height:1.15;font-weight:800;margin-top:8px;letter-spacing:-.01em}
-  h1 .amp{color:var(--orange)}
-  .subtitle{font-size:14px;color:var(--body);margin-top:4px;font-weight:500}
-  .pill{display:inline-block;margin-top:14px;background:var(--peach);color:var(--rust);border-radius:999px;
-    padding:7px 14px;font-size:13px;font-weight:700}
-  .info{margin:18px 0 6px;border:1px solid var(--line);border-radius:14px;padding:4px 14px}
-  .row{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
-  .row:last-child{border-bottom:0}
-  .row .k{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--rust);margin-bottom:3px}
-  .row .v{color:var(--brown);font-weight:600}
-  .row .v small{display:block;font-weight:500;color:var(--body);font-size:13px}
-  form{margin-top:8px}
-  label{display:block;font-size:13px;font-weight:700;color:var(--brown);margin:16px 0 6px}
-  label .opt,legend .opt{font-weight:500;color:var(--body)}
+  .tag{display:inline-block;background:var(--magenta);color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;
+    letter-spacing:.2em;padding:6px 14px;transform:rotate(-2deg);margin-bottom:10px}
+  .lockup{background:var(--navy);color:#fff;margin:0 auto;max-width:360px;padding:16px 14px 18px;
+    clip-path:polygon(0 4%,22% 0,51% 3%,78% 0,100% 2%,99% 52%,100% 97%,70% 100%,41% 96%,14% 100%,1% 97%,0 50%)}
+  .lockup .ba{font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.42em;padding-left:.42em}
+  .lockup .ca{font-family:'Permanent Marker',cursive;font-size:27px;line-height:1.1;color:var(--teal);margin-top:4px}
+  .lockup .mx{font-family:'Permanent Marker',cursive;font-size:50px;line-height:1;margin-top:2px}
+  .lockup .sw{display:block;width:150px;height:7px;margin:4px auto 0;background:var(--yellow);border-radius:50% 40% 60% 45%;transform:rotate(-1.5deg)}
+  .subtitle{font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;letter-spacing:.18em;color:var(--body);margin-top:14px;text-transform:uppercase}
+  .pill{display:inline-block;margin-top:10px;background:var(--navy);color:#fff;border-radius:999px;padding:7px 16px;
+    font-family:'Oswald',sans-serif;font-weight:500;font-size:14px;letter-spacing:.06em}
+  .pill b{color:var(--teal);font-weight:600}
+  form{margin-top:10px}
+  label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:16px 0 6px}
+  label .opt,legend .opt{font-weight:500;color:var(--muted)}
   input:not([type=checkbox]),select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;
-    color:var(--brown);background:#fff;-webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s}
-  input::placeholder,textarea::placeholder{color:#B9A797}
-  input:not([type=checkbox]):focus,select:focus,textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(200,100,42,.15)}
-  select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%236E5A4E' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+    color:var(--navy);background:#fff;-webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s}
+  input::placeholder,textarea::placeholder{color:#A9B0BF}
+  input:not([type=checkbox]):focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(53,217,180,.25)}
+  select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%234A5468' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
     background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
   textarea{resize:vertical;min-height:64px}
   .checks{border:0;margin:20px 0 0;padding:0;min-width:0}
-  .checks legend{display:block;font-size:13px;font-weight:700;color:var(--brown);margin:0 0 2px;padding:0}
+  .checks legend{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:0 0 2px;padding:0}
   .check{display:flex;align-items:center;gap:12px;min-height:50px;margin:8px 0 0;padding:12px 14px;border:1.5px solid var(--line);
-    border-radius:12px;font-size:15px;font-weight:600;color:var(--brown);cursor:pointer;transition:border-color .15s,background .15s}
-  .check input{flex:0 0 22px;width:22px;height:22px;margin:0;accent-color:var(--orange)}
-  .check:has(input:checked){border-color:var(--orange);background:#FFF8F2}
+    border-radius:12px;font-size:15px;font-weight:600;color:var(--navy);cursor:pointer;transition:border-color .15s,background .15s}
+  .check input{flex:0 0 22px;width:22px;height:22px;margin:0;accent-color:var(--teal)}
+  .check:has(input:checked){border-color:var(--teal);background:#EFFCF8}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-  .btn{display:block;width:100%;min-height:52px;padding:14px;margin-top:22px;background:var(--orange);color:#fff;border:0;border-radius:14px;
-    font:inherit;font-size:17px;font-weight:800;letter-spacing:.01em;cursor:pointer;transition:background .15s,transform .1s}
-  .btn:active{transform:scale(.98);background:var(--rust)}
+  .btn{display:block;width:100%;min-height:54px;padding:14px;margin-top:22px;background:var(--magenta);color:#fff;border:0;border-radius:14px;
+    font-family:'Oswald',sans-serif;font-size:19px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .15s,transform .1s}
+  .btn:active{transform:scale(.98);background:#C81F84}
   .btn[disabled]{opacity:.7;cursor:default}
-  .status{min-height:20px;margin-top:10px;font-size:14px;color:#A33A1F;text-align:center;font-weight:600}
-  .success{display:none;text-align:center;padding:26px 6px 8px}
-  .success h2{font-size:25px;font-weight:800;margin:14px 0 8px}
+  .status{min-height:20px;margin-top:10px;font-size:14px;color:#C81F5A;text-align:center;font-weight:600}
+  .success{display:none;text-align:center;padding:22px 6px 8px}
+  .success h2{font-family:'Permanent Marker',cursive;font-weight:400;font-size:30px;line-height:1.15;color:var(--magenta);margin:14px 0 8px}
   .success p{color:var(--body);font-size:15px;line-height:1.5}
-  .again{margin-top:22px;background:none;border:1.5px solid var(--tan);color:var(--brown);border-radius:12px;padding:12px 18px;
+  .again{margin-top:22px;background:none;border:1.5px solid var(--line);color:var(--navy);border-radius:12px;padding:12px 18px;
     font:inherit;font-size:15px;font-weight:700;cursor:pointer;min-height:44px}
-  .foot{margin-top:18px;text-align:center;font-size:11.5px;color:var(--body);line-height:1.5}
+  .wrap{position:relative;z-index:1;max-width:440px;width:100%}
+  .hosted{display:block;width:100%;height:auto;margin-top:14px}
 </style>
 </head>
 <body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+<div class="wrap">
 <main class="card">
   <section id="formSection">
     <div class="header">
-      <svg class="pie" width="76" height="54" viewBox="0 0 76 54" aria-hidden="true">
-        <path d="M8 42 L62 24 L62 46 Z" fill="#E07B2E"/>
-        <path d="M8 42 L62 24 L62 29.5 L11 43.6 Z" fill="#F2B866"/>
-        <path d="M8 42 L62 46 L62 48.5 L10 44.2 Z" fill="#C9772D"/>
-        <rect x="58.5" y="21" width="10" height="29" rx="5" fill="#D9963F"/>
-        <g fill="#fff" stroke="#F0E2D2" stroke-width="1"><circle cx="40.5" cy="27.5" r="5.2"/><circle cx="47.5" cy="25.2" r="4.8"/><circle cx="44" cy="20.6" r="4.3"/></g>
-      </svg>
-      <div class="eyebrow">Fort Lauderdale<br>Behavioral Health Center</div>
-      <h1>Coffee <span class="amp">&amp;</span> Conversations</h1>
+      <div class="tag">WELCOME TO THE</div>
+      <div class="lockup" role="img" aria-label="Bi-Annual Child &amp; Adolescent Mixer"><div class="ba">BI-ANNUAL</div><div class="ca">Child &amp; Adolescent</div><div class="mx">MIXER</div><span class="sw"></span></div>
       <div class="subtitle">Event sign-in</div>
-      <div class="pill">&#129383; Last one of the year</div>
-    </div>
-    <div class="info">
-      <div class="row"><div class="k">PARTNERS</div><div class="v">Adolescent Wellness Academy<br>Principles Recovery Center</div></div>
+      <div class="pill"><b>Thursday, Dec 3</b> · FLBHC Auditorium</div>
     </div>
     <form id="signinForm" novalidate>
       <label for="name">Full name</label>
@@ -89,7 +87,7 @@
       <label for="organization">Organization / agency <span class="opt">(optional)</span></label>
       <input type="text" id="organization" name="organization" autocomplete="organization" placeholder="Your organization">
       <label for="title">Title / role <span class="opt">(optional)</span></label>
-      <input type="text" id="title" name="title" autocomplete="organization-title" placeholder="e.g. Clinical Director">
+      <input type="text" id="title" name="title" autocomplete="organization-title" placeholder="e.g. School Counselor">
       <label for="email">Email</label>
       <input type="email" id="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com">
       <label for="phone">Phone <span class="opt">(optional)</span></label>
@@ -97,13 +95,13 @@
       <label for="referralType">Primary referral interest <span class="opt">(optional)</span></label>
       <select id="referralType" name="referralType">
         <option value="">Select one</option>
-        <option value="Adult Inpatient">Adult Inpatient</option>
         <option value="Adolescent Inpatient">Adolescent Inpatient</option>
-        <option value="Adult IOP/PHP">Adult IOP/PHP</option>
         <option value="Adolescent IOP">Adolescent IOP</option>
+        <option value="Adult Inpatient">Adult Inpatient</option>
+        <option value="Adult IOP/PHP">Adult IOP/PHP</option>
         <option value="Geriatric">Geriatric</option>
         <option value="Detox">Detox</option>
-        <option value="General Info">General Info / Networking</option>
+        <option value="General Info">General Info</option>
       </select>
       <fieldset class="checks">
         <legend>Would you like any of these? <span class="opt">(check any or all)</span></legend>
@@ -119,20 +117,21 @@
     </form>
   </section>
   <section class="success" id="successSection" aria-live="polite">
-    <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#56744F"/><path d="M19 33.5l8.5 8.5L45 24.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg width="68" height="68" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#35D9B4"/><path d="M19 33.5l8.5 8.5L45 24.5" fill="none" stroke="#0E1A30" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h2 id="successTitle">You’re signed in!</h2>
-    <p>Thanks for joining us for the last<br>Coffee &amp; Conversations of the year.</p>
+    <p>Thanks for joining us at the<br>Bi-Annual Child &amp; Adolescent Mixer.</p>
     <button type="button" class="again" id="againBtn">Sign in someone else</button>
   </section>
-  <div class="foot">Fort Lauderdale Behavioral Health Center</div>
 </main>
+<img class="hosted" src="https://becoded126.github.io/mixer-frames/email/hosted-by.png" alt="Hosted by Fort Lauderdale Behavioral Health Center and Discovery Behavioral Health" width="1200" height="232">
+</div>
 <script>
 (function(){
   // Sign-ins go to the event_signins table (FLBHC Supabase project). The publishable key is
   // public by design: row-level security lets visitors add a row and nothing else.
   var SUPABASE_URL = 'https://mlcivpmqivfcqtukdbji.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_Azdfg9LMM58tcY-_k-cmsg_xFD0VVey';
-  var EVENT_NAME = 'Coffee & Conversations 2026-11-24';
+  var EVENT_NAME = 'Child & Adolescent Mixer 2026-12-03';
 
   var form = document.getElementById('signinForm');
   var btn = document.getElementById('submitBtn');
@@ -151,7 +150,7 @@
 
   function showSuccess(name){
     var first = name ? name.split(/\s+/)[0] : '';
-    document.getElementById('successTitle').textContent = first ? 'You\u2019re signed in, ' + first + '!' : 'You\u2019re signed in!';
+    document.getElementById('successTitle').textContent = first ? 'You’re signed in, ' + first + '!' : 'You’re signed in!';
     document.getElementById('formSection').style.display = 'none';
     document.getElementById('successSection').style.display = 'block';
     window.scrollTo(0, 0);
@@ -178,11 +177,11 @@
       wants_visit: form.elements.visit.checked,
       event_name: EVENT_NAME
     };
-    btn.disabled = true; btn.textContent = 'Signing in\u2026';
+    btn.disabled = true; btn.textContent = 'Signing in…';
     send(row)
       .catch(function(){ return wait(1200).then(function(){ return send(row); }); })
       .then(function(){ showSuccess(name); })
-      .catch(function(){ status.textContent = 'That didn\u2019t go through. Check your Wi-Fi or data and tap Sign In again.'; })
+      .catch(function(){ status.textContent = 'That didn’t go through. Check your Wi-Fi or data and tap Sign In again.'; })
       .then(function(){ btn.disabled = false; btn.textContent = 'Sign In'; });
   });
 })();
