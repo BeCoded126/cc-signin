@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E1A30">
+<meta name="robots" content="noindex">
+<title>Mixer Raffle Drawing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Oswald:wght@500;600&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0E1A30;--teal:#35D9B4;--magenta:#E8279A;--yellow:#F5C02E;--paper:#EDEEF0;--muted:#9AA3B5}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Montserrat',-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--navy);color:#fff;min-height:100vh;
+    display:flex;justify-content:center;padding:28px 18px 40px}
+  .wrap{width:100%;max-width:460px;text-align:center}
+  .tag{display:inline-block;background:var(--magenta);font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.2em;padding:6px 14px;transform:rotate(-2deg)}
+  h1{font-family:'Permanent Marker',cursive;font-weight:400;font-size:34px;color:var(--teal);margin:12px 0 4px}
+  .count{font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+  .count b{color:#fff}
+  .stage{background:#fff;color:var(--navy);border-radius:20px;min-height:190px;margin:22px 0 18px;padding:24px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .stage .k{font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.2em;color:var(--magenta)}
+  .stage .name{font-weight:800;font-size:32px;line-height:1.15;margin-top:8px;word-break:break-word}
+  .stage .org{font-weight:500;font-size:17px;color:#4A5468;margin-top:8px}
+  .stage .idle{color:#8A93A6;font-size:16px;font-weight:500}
+  .btn{width:100%;min-height:62px;border:0;border-radius:16px;background:var(--magenta);color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:22px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+  .btn:active{transform:scale(.98)}
+  .btn[disabled]{opacity:.55}
+  .msg{min-height:20px;margin-top:10px;font-size:14px;color:var(--yellow);font-weight:700}
+  h2{font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.2em;color:var(--muted);margin:26px 0 8px}
+  ol{list-style:none;text-align:left}
+  li{background:rgba(255,255,255,.07);border-radius:12px;padding:11px 14px;margin-top:8px;font-weight:700;font-size:16px}
+  li span{display:block;font-weight:500;font-size:13px;color:var(--muted);margin-top:2px}
+  li i{font-style:normal;color:var(--teal);margin-right:8px}
+  .reset{margin-top:28px;background:none;border:1.5px solid #3B4660;color:var(--muted);border-radius:12px;padding:11px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:44px}
+  .reset.arm{border-color:var(--yellow);color:var(--yellow)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="tag">BASKETS &amp; GIVEAWAYS</div>
+  <h1>Raffle Drawing</h1>
+  <div class="count"><b id="remaining">–</b> in the drawing · <b id="entries">–</b> signed in</div>
+  <section class="stage" id="stage" aria-live="polite"><div class="idle">Tap the button to draw a winner.</div></section>
+  <button class="btn" id="draw">Draw a winner</button>
+  <div class="msg" id="msg" role="status"></div>
+  <h2 id="wh" hidden>WINNERS SO FAR</h2>
+  <ol id="winners"></ol>
+  <button class="reset" id="reset">Start the drawing over</button>
+</main>
+<script>
+(function(){
+  // Entries come live from the mixer sign-in list. The pick is made on the server at random
+  // from everyone who has not won yet, so every phone on this link shares the same results.
+  var URL = 'https://mlcivpmqivfcqtukdbji.supabase.co/rest/v1/rpc/';
+  var KEY = 'sb_publishable_Azdfg9LMM58tcY-_k-cmsg_xFD0VVey';
+  var $ = function(id){ return document.getElementById(id); };
+  var busy = false, armed = null;
+  function rpc(fn){
+    return fetch(URL + fn, {method:'POST', headers:{'apikey':KEY,'Content-Type':'application/json'}, body:'{}'})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); });
+  }
+  function el(tag, text, cls){ var e=document.createElement(tag); if(text!=null) e.textContent=text; if(cls) e.className=cls; return e; }
+  function render(st){
+    $('entries').textContent = st.entries; $('remaining').textContent = st.remaining;
+    var ol = $('winners'); ol.textContent = '';
+    st.winners.forEach(function(w, i){
+      var li = el('li'); li.appendChild(el('i', (i+1)+'.')); li.appendChild(document.createTextNode(w.name));
+      if (w.organization) li.appendChild(el('span', w.organization)); ol.appendChild(li);
+    });
+    $('wh').hidden = !st.winners.length;
+    if (!busy) $('draw').disabled = st.remaining < 1;
+  }
+  function refresh(){ return rpc('raffle_state').then(function(st){ render(st); $('msg').textContent=''; })
+    .catch(function(){ $('msg').textContent = 'Can’t reach the sign-in list. Check your connection.'; }); }
+  function show(w){
+    var s = $('stage'); s.textContent = '';
+    s.appendChild(el('div', 'AND THE WINNER IS', 'k')); s.appendChild(el('div', w.name, 'name'));
+    if (w.organization) s.appendChild(el('div', w.organization, 'org'));
+  }
+  $('draw').addEventListener('click', function(){
+    if (busy) return; busy = true; $('draw').disabled = true; $('msg').textContent = '';
+    var s = $('stage'); s.textContent = ''; s.appendChild(el('div', 'Drawing…', 'idle'));
+    var wait = new Promise(function(res){ setTimeout(res, 1400); });
+    Promise.all([rpc('raffle_draw'), wait]).then(function(a){
+      if (a[0].winner) show(a[0].winner);
+      else { s.textContent=''; s.appendChild(el('div', 'Everyone signed in has already won.', 'idle')); }
+    }).catch(function(){ s.textContent=''; s.appendChild(el('div','Tap the button to draw a winner.','idle')); $('msg').textContent = 'That didn’t go through. Tap again.'; })
+      .then(function(){ busy = false; return refresh(); });
+  });
+  $('reset').addEventListener('click', function(){
+    var b = $('reset');
+    if (!armed){ b.textContent = 'Tap again to clear all winners'; b.className = 'reset arm';
+      armed = setTimeout(function(){ armed=null; b.textContent='Start the drawing over'; b.className='reset'; }, 4000); return; }
+    clearTimeout(armed); armed = null; b.textContent = 'Start the drawing over'; b.className = 'reset';
+    rpc('raffle_reset').then(function(){ var s=$('stage'); s.textContent=''; s.appendChild(el('div','Tap the button to draw a winner.','idle')); return refresh(); })
+      .catch(function(){ $('msg').textContent = 'Couldn’t reset. Try again.'; });
+  });
+  refresh(); setInterval(function(){ if (!busy) refresh(); }, 5000);
+})();
+</script>
+</body>
+</html>
