@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E1A30">
+<title>Bi-Annual Child &amp; Adolescent Mixer · Sponsor Interest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0E1A30; --teal:#35D9B4; --magenta:#E8279A; --yellow:#F5C02E; --purple:#7B3FD6;
+    --paper:#EDEEF0; --line:#DADDE4; --body:#4A5468; --muted:#8A93A6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--paper)}
+  body{font-family:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--paper);
+    color:var(--navy);min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:28px 16px 40px;
+    position:relative;overflow-x:hidden}
+  /* painted corner patches */
+  .blob{position:fixed;z-index:0;pointer-events:none}
+  .b1{top:-70px;left:-80px;width:200px;height:190px;background:var(--teal);clip-path:polygon(18% 0,100% 8%,88% 62%,55% 100%,0 86%,0 10%)}
+  .b2{top:-60px;right:-70px;width:180px;height:180px;background:var(--magenta);clip-path:polygon(10% 12%,80% 0,100% 40%,92% 100%,30% 92%,0 55%)}
+  .b3{bottom:-50px;left:-50px;width:120px;height:120px;background:var(--yellow);clip-path:polygon(20% 0,100% 18%,86% 88%,30% 100%,0 60%)}
+  .b4{bottom:-40px;right:-50px;width:120px;height:120px;background:var(--purple);clip-path:polygon(30% 0,100% 12%,100% 82%,40% 100%,0 50%)}
+  .card{position:relative;z-index:1;background:#fff;border-radius:22px;padding:26px 22px 24px;max-width:440px;width:100%;
+    box-shadow:0 18px 50px rgba(14,26,48,.12)}
+  .header{text-align:center}
+  .tag{display:inline-block;background:var(--purple);color:#fff;font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;
+    letter-spacing:.2em;padding:6px 14px;transform:rotate(-2deg);margin-bottom:10px}
+  .lockup{background:var(--navy);color:#fff;margin:0 auto;max-width:360px;padding:16px 14px 18px;
+    clip-path:polygon(0 4%,22% 0,51% 3%,78% 0,100% 2%,99% 52%,100% 97%,70% 100%,41% 96%,14% 100%,1% 97%,0 50%)}
+  .lockup .ba{font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.42em;padding-left:.42em}
+  .lockup .ca{font-family:'Permanent Marker',cursive;font-size:27px;line-height:1.1;color:var(--teal);margin-top:4px}
+  .lockup .mx{font-family:'Permanent Marker',cursive;font-size:50px;line-height:1;margin-top:2px}
+  .lockup .sw{display:block;width:150px;height:7px;margin:4px auto 0;background:var(--yellow);border-radius:50% 40% 60% 45%;transform:rotate(-1.5deg)}
+  .lead{color:var(--body);font-size:15px;line-height:1.5;margin-top:12px}
+  .subtitle{font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;letter-spacing:.18em;color:var(--body);margin-top:14px;text-transform:uppercase}
+  .pill{display:inline-block;margin-top:10px;background:var(--navy);color:#fff;border-radius:999px;padding:7px 16px;
+    font-family:'Oswald',sans-serif;font-weight:500;font-size:14px;letter-spacing:.06em}
+  .pill b{color:var(--teal);font-weight:600}
+  form{margin-top:10px}
+  label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:16px 0 6px}
+  label .opt,legend .opt{font-weight:500;color:var(--muted)}
+  input:not([type=checkbox]),select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;
+    color:var(--navy);background:#fff;-webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s}
+  input::placeholder,textarea::placeholder{color:#A9B0BF}
+  input:not([type=checkbox]):focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(53,217,180,.25)}
+  select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%234A5468' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+  textarea{resize:vertical;min-height:64px}
+  .checks{border:0;margin:20px 0 0;padding:0;min-width:0}
+  .checks legend{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:0 0 2px;padding:0}
+  .check{display:flex;align-items:center;gap:12px;min-height:50px;margin:8px 0 0;padding:12px 14px;border:1.5px solid var(--line);
+    border-radius:12px;font-size:15px;font-weight:600;color:var(--navy);cursor:pointer;transition:border-color .15s,background .15s}
+  .check input{flex:0 0 22px;width:22px;height:22px;margin:0;accent-color:var(--teal)}
+  .check:has(input:checked){border-color:var(--teal);background:#EFFCF8}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .btn{display:block;width:100%;min-height:54px;padding:14px;margin-top:22px;background:var(--magenta);color:#fff;border:0;border-radius:14px;
+    font-family:'Oswald',sans-serif;font-size:19px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .15s,transform .1s}
+  .btn:active{transform:scale(.98);background:#C81F84}
+  .btn[disabled]{opacity:.7;cursor:default}
+  .status{min-height:20px;margin-top:10px;font-size:14px;color:#C81F5A;text-align:center;font-weight:600}
+  .success{display:none;text-align:center;padding:22px 6px 8px}
+  .success h2{font-family:'Permanent Marker',cursive;font-weight:400;font-size:30px;line-height:1.15;color:var(--magenta);margin:14px 0 8px}
+  .success p{color:var(--body);font-size:15px;line-height:1.5}
+  .again{margin-top:22px;background:none;border:1.5px solid var(--line);color:var(--navy);border-radius:12px;padding:12px 18px;
+    font:inherit;font-size:15px;font-weight:700;cursor:pointer;min-height:44px}
+  .wrap{position:relative;z-index:1;max-width:440px;width:100%}
+  .hosted{display:block;width:100%;height:auto;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+<div class="wrap">
+<main class="card">
+  <section id="formSection">
+    <div class="header">
+      <div class="tag">JOIN THE CLASS OF 2027</div>
+      <div class="lockup" role="img" aria-label="Bi-Annual Child &amp; Adolescent Mixer"><div class="ba">BI-ANNUAL</div><div class="ca">Child &amp; Adolescent</div><div class="mx">MIXER</div><span class="sw"></span></div>
+      <div class="subtitle">Become a sponsor next year</div>
+      <div class="pill"><b>Thursday, June 3, 2027</b> · 9 AM – 2 PM</div>
+      <p class="lead">Interested in sponsoring our next mixer? Leave your organization and email and our team will follow up with the details.</p>
+    </div>
+    <form id="sponsorForm" novalidate>
+      <label for="organization">Organization name</label>
+      <input type="text" id="organization" name="organization" required maxlength="200" autocomplete="organization" placeholder="Your organization">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="you@example.com">
+      <div class="hp" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <button type="submit" class="btn" id="submitBtn">I’m interested</button>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+  <section class="success" id="successSection" aria-live="polite">
+    <svg width="68" height="68" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#35D9B4"/><path d="M19 33.5l8.5 8.5L45 24.5" fill="none" stroke="#0E1A30" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2>Thank you!</h2>
+    <p>We have your interest in sponsoring the next<br>Bi-Annual Child &amp; Adolescent Mixer.<br>Our team will be in touch.</p>
+    <button type="button" class="again" id="againBtn">Add another organization</button>
+  </section>
+</main>
+<img class="hosted" src="https://becoded126.github.io/mixer-frames/email/hosted-by.png" alt="Hosted by Fort Lauderdale Behavioral Health Center and Discovery Behavioral Health" width="1200" height="232">
+</div>
+<script>
+(function(){
+  // Sponsor interest goes to the sponsor_interest table (FLBHC Supabase project). The publishable key is
+  // public by design: row-level security lets visitors add a row and nothing else.
+  var SUPABASE_URL = 'https://mlcivpmqivfcqtukdbji.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_Azdfg9LMM58tcY-_k-cmsg_xFD0VVey';
+
+  var form = document.getElementById('sponsorForm');
+  var btn = document.getElementById('submitBtn');
+  var status = document.getElementById('status');
+
+  function send(row){
+    return fetch(SUPABASE_URL + '/rest/v1/sponsor_interest', {
+      method: 'POST',
+      headers: {'apikey': SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal'},
+      body: JSON.stringify(row),
+      keepalive: true
+    }).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); });
+  }
+  function wait(ms){ return new Promise(function(res){ setTimeout(res, ms); }); }
+  function val(id){ var v = (form.elements[id].value || '').trim(); return v === '' ? null : v; }
+  function showSuccess(){
+    document.getElementById('formSection').style.display = 'none';
+    document.getElementById('successSection').style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+
+  document.getElementById('againBtn').addEventListener('click', function(){
+    form.reset(); status.textContent = '';
+    document.getElementById('successSection').style.display = 'none';
+    document.getElementById('formSection').style.display = 'block';
+    window.scrollTo(0, 0);
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    status.textContent = '';
+    if (form.elements.website.value) { showSuccess(); return; }   // bot trap
+    var org = val('organization'), email = val('email');
+    if (!org) { status.textContent = 'Please add your organization name.'; form.elements.organization.focus(); return; }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = 'Please add a valid email.'; form.elements.email.focus(); return; }
+    var row = { organization: org, email: email };
+    btn.disabled = true; btn.textContent = 'Sending…';
+    send(row)
+      .catch(function(){ return wait(1200).then(function(){ return send(row); }); })
+      .then(function(){ showSuccess(); })
+      .catch(function(){ status.textContent = 'That didn’t go through. Check your Wi-Fi or data and tap the button again.'; })
+      .then(function(){ btn.disabled = false; btn.textContent = 'I’m interested'; });
+  });
+})();
+</script>
+</body>
+</html>
